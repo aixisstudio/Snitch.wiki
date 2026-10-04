@@ -1,21 +1,18 @@
 **Snitch Wiki**
 
-🇬🇧 **English**
-- [[Home]]
-- [[Installation]]
-- [[Usage Guide|Usage-Guide]]
+**Getting started / Démarrage**
+- Installation — [[EN|Installation]] · [[FR|Installation-FR]]
+- Usage / Utilisation — [[EN|Usage-Guide]] · [[FR|Guide-utilisation-FR]]
+
+**Docs (EN + FR)**
 - [[Architecture]]
-- [[Security & Privacy|Security-and-Privacy]]
-- [[API Reference|API-Reference]]
+- [[Security & Privacy / Sécurité & confidentialité|Security-and-Privacy]]
+- [[API Reference / Référence|API-Reference]]
 
-🇫🇷 **Français**
-- [[Installation (FR)|Installation-FR]]
-- [[Guide d'utilisation|Guide-utilisation-FR]]
-
-**Help / Aide**
+**Help / Aide (EN + FR)**
 - [[FAQ]]
-- [[Troubleshooting|Dépannage]]
-- [[Roadmap]]
+- [[Troubleshooting / Dépannage|Troubleshooting]]
+- [[Roadmap / Feuille de route|Roadmap]]
 
 **Project / Projet**
 - [GitHub](https://github.com/aixisstudio/Snitch)
