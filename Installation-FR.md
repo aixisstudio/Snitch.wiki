@@ -4,7 +4,7 @@
 
 ## macOS (Apple Silicon) — recommandé
 
-1. Téléchargez **[Snitch-1.0.0-macos-arm64.zip](https://github.com/aixisstudio/Snitch/releases/download/v1.0.0/Snitch-1.0.0-macos-arm64.zip)** (212 Mo) depuis la [page des releases](https://github.com/aixisstudio/Snitch/releases).
+1. Téléchargez **[Snitch-1.0.5-macos-arm64.zip](https://github.com/aixisstudio/Snitch/releases/download/v1.0.5/Snitch-1.0.5-macos-arm64.zip)** depuis la [page des releases](https://github.com/aixisstudio/Snitch/releases) — ou `brew install --cask aixisstudio/tap/snitch` (retire la quarantaine automatiquement).
 2. Décompressez et glissez `Snitch.app` dans `/Applications`.
 3. **La build n'est pas signée** (pas de certificat Apple Developer). macOS la bloque à la première ouverture :
    - Clic droit sur l'app → **Ouvrir** → confirmer **Ouvrir**, **ou**
@@ -32,9 +32,13 @@ En arrière-plan : `sudo docker compose up -d --build`
 - Le scanner LAN peut être indisponible selon la configuration réseau.
 - ⚠️ Docker Desktop sur macOS/Windows tourne dans une VM et **ne peut pas** capturer le trafic de l'hôte — utilisez l'app native sur ces plateformes.
 
-## Windows — compiler depuis les sources
+## Windows — supporté depuis la v1.0.5
 
-Prérequis : Python 3.11+, Node.js 18+, [Npcap](https://npcap.com/) installé, et un terminal **Administrateur** (la capture de paquets bruts l'exige).
+**Backend précompilé (le plus simple) :** téléchargez `snitch-backend-windows-latest.tar.gz` depuis la [dernière release](https://github.com/aixisstudio/Snitch/releases/latest), extrayez-le, installez [Npcap](https://npcap.com/), puis lancez `snitch-backend.exe` **en Administrateur** — il affiche le jeton API une fois. Ouvrez `http://127.0.0.1:8000/?token=JETON` dans votre navigateur, ou associez-le à l'app Electron.
+
+L'app packagée démarre et capture désormais correctement sous Windows : crash au démarrage `console=False` corrigé, et la capture choisit l'interface qui porte la route par défaut (fini le `vEthernet (WSL)` qui affichait 0 hôte externe).
+
+**Compiler depuis les sources** — Prérequis : Python 3.11+, Node.js 18+, [Npcap](https://npcap.com/) installé, et un terminal **Administrateur** (la capture de paquets bruts l'exige).
 
 ```powershell
 # Backend — API sur http://127.0.0.1:8000

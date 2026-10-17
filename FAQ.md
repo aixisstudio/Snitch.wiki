@@ -18,7 +18,7 @@ Best-effort: Snitch snapshots OS connections via psutil and maps `(proto, local_
 No Apple Developer certificate in the project budget. Right-click → Open works fine, and the whole pipeline is reproducible from source if you prefer building it yourself.
 
 **Windows/Linux native installers?**
-Linux: use Docker (`sudo docker compose up --build`). Windows: build from source (Npcap required). Native installers are on the [[Roadmap]].
+Linux: use Docker (`sudo docker compose up --build`). Windows: **supported since v1.0.5** — prebuilt backend tarball on the releases page (Npcap required) or build from source. A full graphical installer (NSIS/MSI) is still on the [[Roadmap]].
 
 **What languages does the UI support?**
 English and French — full interface, alerts and settings, one-click `EN / FR` toggle.
@@ -50,7 +50,7 @@ Best-effort : Snitch prend des instantanés psutil et associe `(proto, port_loca
 Pas de certificat Apple Developer dans le budget du projet. Clic droit → Ouvrir fonctionne, et toute la chaîne est reproductible depuis les sources si vous préférez la compiler vous-même.
 
 **Des installateurs natifs Windows/Linux ?**
-Linux : utilisez Docker (`sudo docker compose up --build`). Windows : compilation depuis les sources (Npcap requis). Les installateurs natifs sont sur la [[feuille de route|Roadmap]].
+Linux : utilisez Docker (`sudo docker compose up --build`). Windows : **supporté depuis la v1.0.5** — tarball backend précompilé sur la page des releases (Npcap requis) ou compilation depuis les sources. Un installateur graphique complet (NSIS/MSI) reste sur la [[feuille de route|Roadmap]].
 
 **Quelles langues pour l'interface ?**
 Français et anglais — interface complète, alertes et réglages, bascule `EN / FR` en un clic.

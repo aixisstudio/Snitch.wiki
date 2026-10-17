@@ -29,5 +29,7 @@
 - [x] Full EN/FR UI / interface complète EN/FR
 - [x] macOS app release (unsigned) / release macOS (non signée)
 - [x] Docker deployment (Linux) / déploiement Docker (Linux)
+- [x] **Windows support (v1.0.5)** — app boots + captures with Npcap / l'app démarre et capture sous Windows
+- [x] Per-process icons in the Apps table / icônes par processus dans le tableau
 
 *Contributions welcome — see [CONTRIBUTING.md](https://github.com/aixisstudio/Snitch/blob/main/CONTRIBUTING.md) and the `good first issue` label.*

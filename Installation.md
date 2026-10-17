@@ -4,7 +4,7 @@
 
 ## macOS (Apple Silicon) — recommended
 
-1. Download **[Snitch-1.0.0-macos-arm64.zip](https://github.com/aixisstudio/Snitch/releases/download/v1.0.0/Snitch-1.0.0-macos-arm64.zip)** (212 MB) from the [releases page](https://github.com/aixisstudio/Snitch/releases).
+1. Download **[Snitch-1.0.5-macos-arm64.zip](https://github.com/aixisstudio/Snitch/releases/download/v1.0.5/Snitch-1.0.5-macos-arm64.zip)** from the [releases page](https://github.com/aixisstudio/Snitch/releases) — or `brew install --cask aixisstudio/tap/snitch` (auto-removes quarantine).
 2. Unzip and drag `Snitch.app` to `/Applications`.
 3. **The build is unsigned** (no Apple Developer certificate). macOS will block it on first open:
    - Right-click the app → **Open** → confirm **Open** in the dialog, **or**
@@ -32,9 +32,13 @@ Background mode: `sudo docker compose up -d --build`
 - The LAN scanner may be unavailable on some network configurations.
 - ⚠️ Docker Desktop on macOS/Windows runs inside a VM and **cannot** capture host traffic — use the native app on those platforms.
 
-## Windows — build from source
+## Windows — supported since v1.0.5
 
-Requirements: Python 3.11+, Node.js 18+, [Npcap](https://npcap.com/) installed, and an **Administrator** terminal (raw packet capture needs it).
+**Prebuilt backend (easiest):** download `snitch-backend-windows-latest.tar.gz` from the [latest release](https://github.com/aixisstudio/Snitch/releases/latest), extract it, install [Npcap](https://npcap.com/), then run `snitch-backend.exe` **as Administrator** — it prints the API token once. Open `http://127.0.0.1:8000/?token=TOKEN` in your browser, or pair it with the Electron app.
+
+The packaged app now boots and captures correctly on Windows: `console=False` startup crash fixed, and the capture picks the interface carrying the default route (no more `vEthernet (WSL)` showing 0 external hosts).
+
+**Build from source** — Requirements: Python 3.11+, Node.js 18+, [Npcap](https://npcap.com/) installed, and an **Administrator** terminal (raw packet capture needs it).
 
 ```powershell
 # Backend — API at http://127.0.0.1:8000
