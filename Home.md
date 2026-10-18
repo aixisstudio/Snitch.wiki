@@ -35,6 +35,6 @@
 
 ---
 
-**Links / Liens** — [GitHub repo](https://github.com/aixisstudio/Snitch) · [Releases](https://github.com/aixisstudio/Snitch/releases) · [Report a bug / Signaler un bug](https://github.com/aixisstudio/Snitch/issues/new?template=bug_report.md) · [Website](https://aixisstudio.github.io/Snitch/)
+**Links / Liens** — [GitHub repo](https://github.com/aixisstudio/Snitch) · [Discussions](https://github.com/aixisstudio/Snitch/discussions) · [Releases](https://github.com/aixisstudio/Snitch/releases) · [Report a bug / Signaler un bug](https://github.com/aixisstudio/Snitch/issues/new?template=bug_report.md) · [Suggest a feature / Proposer une fonctionnalité](https://github.com/aixisstudio/Snitch/discussions/categories/ideas) · [Website](https://aixisstudio.github.io/Snitch/)
 
 *License / Licence : AGPL-3.0-or-later — aiXis Studio*

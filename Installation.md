@@ -34,7 +34,9 @@ Background mode: `sudo docker compose up -d --build`
 
 ## Windows — supported since v1.0.5
 
-**Prebuilt backend (easiest):** download `snitch-backend-windows-latest.tar.gz` from the [latest release](https://github.com/aixisstudio/Snitch/releases/latest), extract it, install [Npcap](https://npcap.com/), then run `snitch-backend.exe` **as Administrator** — it prints the API token once. Open `http://127.0.0.1:8000/?token=TOKEN` in your browser, or pair it with the Electron app.
+**winget:** a package is [under review by Microsoft](https://github.com/microsoft/winget-pkgs/pull/455520) — once merged: `winget install aiXisStudio.Snitch` (installs the portable backend + Npcap dependency).
+
+**Prebuilt backend (easiest today):** download `snitch-backend-windows-latest.tar.gz` from the [latest release](https://github.com/aixisstudio/Snitch/releases/latest), extract it, install [Npcap](https://npcap.com/), then run `snitch-backend.exe` **as Administrator** — it prints the API token once. Open `http://127.0.0.1:8000/?token=TOKEN` in your browser, or pair it with the Electron app.
 
 The packaged app now boots and captures correctly on Windows: `console=False` startup crash fixed, and the capture picks the interface carrying the default route (no more `vEthernet (WSL)` showing 0 external hosts).
 

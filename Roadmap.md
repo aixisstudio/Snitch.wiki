@@ -1,35 +1,41 @@
 # Roadmap / Feuille de route
 
-> Suggest features / proposer des fonctionnalités : [open an issue](https://github.com/aixisstudio/Snitch/issues/new?template=feature_request.md)
+> Canonical file / fichier canonique : [ROADMAP.md](https://github.com/aixisstudio/Snitch/blob/main/ROADMAP.md)
+>
+> Suggest or vote on features / proposez ou votez : [Discussions → Ideas](https://github.com/aixisstudio/Snitch/discussions/categories/ideas) · concrete bugs / bugs : [Issues](https://github.com/aixisstudio/Snitch/issues)
 
-## v1.x — in progress / en cours
+## ✅ Shipped / Livré
 
-- [ ] **Signed & notarized macOS build** / build macOS signée et notarisée (needs an Apple Developer account — contributions welcome)
-- [ ] **Windows installer** / installateur Windows (Npcap bundle, MSI or NSIS)
-- [ ] **Linux packages** / paquets Linux (.deb/.rpm/AppImage alongside Docker)
-- [ ] Deeper tracker coverage — community-editable lists are already in `backend/classifier/lists/`
-- [ ] Export formats — per-host/session CSV & PCAP slices / exports CSV et PCAP par hôte
+- **v1.0.4** — first public release: real-time graph + world map, per-process attribution, offline geolocation (.mmdb), anomaly alerts, privacy score, passive LAN discovery (ARP/OUI), mic/camera monitoring (Windows/Linux), demo mode, EN/FR UI. / première release publique : graphe + carte temps réel, attribution par processus, géoloc hors-ligne, alertes, score de confidentialité, découverte LAN passive, monitoring micro/caméra, mode démo, UI EN/FR.
+- **v1.0.5** — **Windows support** (Npcap, packaged backend, community-driven), process icons, +24 tracker domains, `console=False` crash fix, interface auto-selection, dependency upgrades. / **support Windows**, icônes de processus, +24 domaines trackers, correctifs.
+- Also live / également : Docker image on GHCR, Homebrew tap (`brew install --cask aixisstudio/tap/snitch`), winget package [submitted](https://github.com/microsoft/winget-pkgs/pull/455520), zh-CN README, GitHub Discussions.
 
-## Ideas being evaluated / pistes à l'étude
+## 🚧 v1.x — in progress / en cours
 
-- Bandwidth per-process historical view / historique de débit par processus
-- Custom alert rules UI / règles d'alerte personnalisées dans l'UI
+- [ ] **Signed & notarized macOS build** — needs an Apple Developer account ($99/yr); the tap strips quarantine meanwhile / build macOS signée et notarisée — le tap retire la quarantaine en attendant
+- [ ] **Homebrew upstream** (`brew install --cask snitch`) — blocked: `snitch` formula name already taken by an unrelated project; revisit after Developer ID signing / bloqué : nom `snitch` déjà pris ; à revoir après la signature
+- [ ] **winget** — [PR #455520](https://github.com/microsoft/winget-pkgs/pull/455520) awaiting Microsoft review / en attente de Microsoft
+- [ ] **Linux packages** — .deb / .rpm / AppImage alongside Docker / paquets Linux en plus de Docker
+- [ ] **Export formats** — per-host/session CSV & PCAP slices / exports CSV et PCAP par hôte ou session
+- [ ] **Deeper tracker coverage** — community-editable lists in `backend/classifier/lists/` / couverture trackers — listes éditables par la communauté
+
+## 💭 Under consideration / à l'étude
+
+- Per-process bandwidth history / historique de débit par processus
+- Custom alert rules in the UI / règles d'alerte personnalisées dans l'UI
 - Light theme / thème clair
-- More languages — the i18n layer is ready / l'i18n est prête pour d'autres langues
-- Optional remote pairing for headless hosts (consent-gated, token-protected) / appairage d'hôtes sans écran
+- More languages — i18n layer is ready / autres langues — l'i18n est prête
+- Optional remote pairing for headless hosts — consent-gated, token-protected / appairage optionnel d'hôtes sans écran
+- Map layers: ASN / organisation view / couches de carte : vue ASN / organisation
 
-## Done / Fait
+## 🚫 Out of scope / hors périmètre
 
-- [x] Real-time force graph + world map / graphe de force + carte du monde temps réel
-- [x] Offline geolocation (bundled DB-IP Lite) / géolocalisation hors ligne
-- [x] Per-process attribution / attribution par processus
-- [x] Anomaly detection + persisted suppressions / détection d'anomalies + suppressions persistées
-- [x] Passive LAN discovery / découverte LAN passive
-- [x] Privacy score / score de confidentialité
-- [x] Full EN/FR UI / interface complète EN/FR
-- [x] macOS app release (unsigned) / release macOS (non signée)
-- [x] Docker deployment (Linux) / déploiement Docker (Linux)
-- [x] **Windows support (v1.0.5)** — app boots + captures with Npcap / l'app démarre et capture sous Windows
-- [x] Per-process icons in the Apps table / icônes par processus dans le tableau
+By design / par conception :
 
-*Contributions welcome — see [CONTRIBUTING.md](https://github.com/aixisstudio/Snitch/blob/main/CONTRIBUTING.md) and the `good first issue` label.*
+- **Blocking / firewall rules** — Snitch observes and explains, it does not block. Use [OpenSnitch](https://github.com/evilsocket/opensnitch) or [Portmaster](https://safing.io/) for blocking. / **Blocage** — Snitch observe, il ne bloque pas.
+- **Telemetry, accounts, cloud sync** — never. / **Télémétrie, comptes, cloud** — jamais.
+- **Network-wide IDS** — Snitch watches *this* machine. / **IDS réseau global** — Snitch observe *cette* machine.
+
+## 🤝 Contribute / contribuer
+
+`good first issue` labels · tracker-list PRs (`backend/classifier/lists/`) · translations · Linux packaging. See [CONTRIBUTING.md](https://github.com/aixisstudio/Snitch/blob/main/CONTRIBUTING.md).

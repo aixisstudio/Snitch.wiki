@@ -16,5 +16,7 @@
 
 **Project / Projet**
 - [GitHub](https://github.com/aixisstudio/Snitch)
+- [Discussions](https://github.com/aixisstudio/Snitch/discussions)
 - [Releases](https://github.com/aixisstudio/Snitch/releases)
+- [Issues](https://github.com/aixisstudio/Snitch/issues)
 - [Website](https://aixisstudio.github.io/Snitch/)
