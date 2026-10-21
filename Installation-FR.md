@@ -36,7 +36,9 @@ En arrière-plan : `sudo docker compose up -d --build`
 
 **winget :** un paquet est [en validation chez Microsoft](https://github.com/microsoft/winget-pkgs/pull/455520) — une fois fusionné : `winget install aiXisStudio.Snitch` (installe le backend portable + la dépendance Npcap).
 
-**Backend précompilé (le plus simple aujourd'hui) :** téléchargez `snitch-backend-windows-latest.tar.gz` depuis la [dernière release](https://github.com/aixisstudio/Snitch/releases/latest), extrayez-le, installez [Npcap](https://npcap.com/), puis lancez `snitch-backend.exe` **en Administrateur** — il affiche le jeton API une fois. Ouvrez `http://127.0.0.1:8000/?token=JETON` dans votre navigateur, ou associez-le à l'app Electron.
+**Installeurs en un clic (à partir de la v1.0.6) :** la CI construit deux `.exe` à chaque tag — **Snitch Setup** (Electron NSIS : fenêtre native, tray, détection Npcap intégrée, prompt UAC au lancement) et **Snitch-Lite-Setup** (Inno Setup : backend seul, l'UI s'ouvre dans le navigateur). Les deux installent dans Program Files et exigent [Npcap](https://npcap.com/) pour la capture — l'installeur le détecte et renvoie vers la page officielle (Npcap n'est jamais embarqué : sa licence gratuite interdit la redistribution).
+
+**Backend précompilé (manuel) :** téléchargez `snitch-backend-windows-latest.tar.gz` depuis la [dernière release](https://github.com/aixisstudio/Snitch/releases/latest), extrayez-le, installez [Npcap](https://npcap.com/), puis lancez `snitch-backend.exe` **en Administrateur** — il affiche le jeton API une fois. Ouvrez `http://127.0.0.1:8000/?token=JETON` dans votre navigateur, ou associez-le à l'app Electron.
 
 L'app packagée démarre et capture désormais correctement sous Windows : crash au démarrage `console=False` corrigé, et la capture choisit l'interface qui porte la route par défaut (fini le `vEthernet (WSL)` qui affichait 0 hôte externe).
 
