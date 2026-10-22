@@ -16,6 +16,7 @@
 | Mechanism | Detail |
 |---|---|
 | API token | Per-launch random token, required on **every** REST endpoint and the WebSocket (`X-Snitch-Token` header or `?token=`). Stored in `data/api_token.txt`. |
+| Agent tokens | `POST /ingest/enroll` issues dedicated `sagt_…` tokens — **only the hash is stored**, each is revocable via `/ingest/revoke`. A compromised agent token can send events as itself but can never impersonate another agent or read the API. |
 | Loopback default | The API binds `127.0.0.1` in every mode. `SNITCH_BIND=0.0.0.0` only if you explicitly want LAN access — token auth still applies. |
 | Origin allowlist | CORS + WebSocket origins restricted to `localhost:5173`, the backend's own origin, and Electron `file://` pages. |
 | No secrets in logs | `GET /diagnostics` returns a runtime snapshot **without** secrets — safe to attach to bug reports. |
@@ -42,6 +43,7 @@ Sliding window in local SQLite — **24 h by default**, configurable via the `re
 | Mécanisme | Détail |
 |---|---|
 | Jeton API | Jeton aléatoire par lancement, exigé sur **chaque** endpoint REST et le WebSocket. Stocké dans `data/api_token.txt`. |
+| Jetons agent | `POST /ingest/enroll` émet des jetons dédiés `sagt_…` — **seul le hash est stocké**, chacun révocable via `/ingest/revoke`. Un jeton compromis peut envoyer des événements en son nom mais ne peut ni usurper un autre agent ni lire l'API. |
 | Loopback par défaut | L'API écoute sur `127.0.0.1` dans tous les modes. `SNITCH_BIND=0.0.0.0` uniquement pour un accès LAN explicite (jeton toujours exigé). |
 | Allowlist d'origines | CORS + WebSocket restreints à `localhost:5173`, l'origine du backend et les pages `file://` d'Electron. |
 | Aucun secret dans les logs | `GET /diagnostics` renvoie un instantané **sans** secrets — sûr à joindre aux rapports de bug. |

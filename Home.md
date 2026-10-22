@@ -1,8 +1,8 @@
 # Welcome to the Snitch wiki / Bienvenue sur le wiki Snitch
 
-**Snitch** is a real-time, local-first network traffic visualizer — see every connection your computer makes, who it talks to, and which app is responsible.
+**Snitch** is a real-time, local-first network monitor **and outbound firewall** — see every connection your computer makes, who it talks to, which app is responsible, and block it through the OS-native firewall. It also ships a headless mode, a zero-dependency Rust fleet agent and SIEM exports (CEF/ECS/syslog) for SOC deployments.
 
-**Snitch** est un visualiseur de trafic réseau en temps réel et local — voyez chaque connexion de votre ordinateur, à qui il parle, et quelle application en est responsable.
+**Snitch** est un moniteur réseau temps réel **et pare-feu sortant** 100 % local — voyez chaque connexion, à qui elle parle, quelle app en est responsable, et bloquez-la via le pare-feu natif de l'OS. Il inclut aussi un mode headless, un agent de flotte Rust zéro-dépendance et des exports SIEM (CEF/ECS/syslog) pour les déploiements SOC.
 
 ![Snitch demo](https://raw.githubusercontent.com/aixisstudio/Snitch/main/docs/assets/demo.gif)
 
@@ -20,6 +20,7 @@
 | [[Troubleshooting]] | Capture errors, permissions, token issues |
 | [[Roadmap]] | What is planned next |
 | [[API Reference|API-Reference]] | REST + WebSocket endpoints |
+| [[Fleet & Agent|Fleet-and-Agent]] | Rust agent, enrollment, SIEM, declarative config |
 
 ## 🇫🇷 Français
 
@@ -31,6 +32,7 @@
 | [[Sécurité & confidentialité|Security-and-Privacy]] | Jeton API, API loopback, géolocalisation hors ligne |
 | [[FAQ]] | Questions fréquentes |
 | [[Dépannage|Troubleshooting]] | Erreurs de capture, permissions, jeton |
+| [[Flotte & agent|Fleet-and-Agent]] | Agent Rust, enrôlement, SIEM, config déclarative |
 | [[Feuille de route|Roadmap]] | Ce qui est prévu |
 
 ---

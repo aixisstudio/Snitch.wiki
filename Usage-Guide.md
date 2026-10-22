@@ -30,12 +30,12 @@ Demo mode feeds **synthetic traffic** through the real pipeline — same UI, sam
 | **LAN perimeter** | Devices discovered passively from the system ARP table — no broadcast scans. Names learned from mDNS/LLMNR/NetBIOS/DHCP + offline IEEE OUI vendor table. |
 | **Alerts** | Anomaly detection: port scans, beaconing, volume spikes, potential exfiltration. Each alert offers **Ignore this type/host** — suppression rules persist. |
 | **Privacy score** | Real-time score of your outgoing exposure, based on tracker matches and traffic patterns. |
-| **Settings** | Language (EN/FR), retention, port/process filters, IP whitelist, consent-gated DB-IP Lite download, diagnostics export. |
+| **Settings** | Language (8 locales), retention, port/process filters, IP whitelist, consent-gated DB-IP Lite download, diagnostics export. |
 
-## The EN / FR toggle
+## The language selector
 
 Top-right toolbar:
-- `EN / FR` — the **entire** interface, alerts and settings switch language in one click. The choice persists across restarts.
+- Language menu — the **entire** interface, alerts and settings switch in one click. 8 locales: EN, FR, ES, DE, RU, JA, PT-BR, ZH-CN (`frontend/src/locales/`). The choice persists across restarts.
 - Sun / moon icon — light vs dark theme. Follows your OS preference by default; the manual choice persists across restarts.
 
 ## Tracker detection

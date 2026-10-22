@@ -4,7 +4,7 @@
 
 ## macOS (Apple Silicon) — recommended
 
-1. Download **[Snitch-1.0.5-macos-arm64.zip](https://github.com/aixisstudio/Snitch/releases/download/v1.0.5/Snitch-1.0.5-macos-arm64.zip)** from the [releases page](https://github.com/aixisstudio/Snitch/releases) — or `brew install --cask aixisstudio/tap/snitch` (auto-removes quarantine).
+1. Download **Snitch-macos-arm64.zip / .dmg** from the [releases page](https://github.com/aixisstudio/Snitch/releases) — or `brew install --cask aixisstudio/tap/snitch` (auto-removes quarantine).
 2. Unzip and drag `Snitch.app` to `/Applications`.
 3. **The build is unsigned** (no Apple Developer certificate). macOS will block it on first open:
    - Right-click the app → **Open** → confirm **Open** in the dialog, **or**
@@ -13,9 +13,11 @@
 
 > Just want a look? Snitch has a **demo mode** (`SNITCH_DEMO=1`) with synthetic traffic — no root required. See [[Usage Guide|Usage-Guide]].
 
-## Linux — Docker
+## Linux — packages or Docker
 
-The Docker deployment is for Linux: capture works via `network_mode: host`, so the container sees real host traffic.
+**Native packages** (from the [latest release](https://github.com/aixisstudio/Snitch/releases/latest)): `Snitch-x86_64.AppImage` (portable GUI), `snitch-linux-amd64.deb` and `snitch-linux-amd64.snap`. The release pipeline also builds an `.rpm` (`snitch-linux-amd64.rpm`) on every tag. Headless servers can instead use the Homebrew formula: `brew install aixisstudio/tap/snitch` → `snitchd` daemon binary.
+
+**Docker** — capture works via `network_mode: host`, so the container sees real host traffic.
 
 ```bash
 git clone https://github.com/aixisstudio/Snitch.git snitch
@@ -34,7 +36,7 @@ Background mode: `sudo docker compose up -d --build`
 
 ## Windows — supported since v1.0.5
 
-**winget:** a package is [under review by Microsoft](https://github.com/microsoft/winget-pkgs/pull/455520) — once merged: `winget install aiXisStudio.Snitch` (installs the portable backend + Npcap dependency).
+**winget:** a submission for v1.0.8 is [under review by Microsoft](https://github.com/microsoft/winget-pkgs/pull/455520); the release pipeline now auto-submits the newest NSIS build on each tag — once merged: `winget install aiXisStudio.Snitch`.
 
 **One-click installers (from v1.0.6):** CI builds two `.exe` installers on every tag — **Snitch Setup** (Electron NSIS: native window, tray, built-in Npcap check, UAC prompt at launch) and **Snitch-Lite-Setup** (Inno Setup: backend only, UI opens in the browser). Both install to Program Files and need [Npcap](https://npcap.com/) for live capture — the installer detects it and points to the official download page (Npcap is never bundled: its free license forbids redistribution).
 
@@ -80,6 +82,10 @@ npm run build:dir
 ```
 
 Output: `dist/installer/mac-arm64/Snitch.app`.
+
+## Headless server / fleet agent
+
+Snitch also runs with no GUI — hardened `systemd` unit, nfpm `.deb`/`.rpm`, Docker image, Helm chart (`deploy/helm/snitch`), and a **zero-dependency Rust agent** (`agent/`) that streams socket events to a central collector. Enrollment, tokens and the `snitch-agent/1` wire contract: see [[Fleet & Agent|Fleet-and-Agent]]. Declarative config: one `snitch.toml` — provisioned at scale via Ansible (`deploy/ansible/`), Puppet, Salt or GPO.
 
 ## Where your data lives
 

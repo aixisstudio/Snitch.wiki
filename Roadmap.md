@@ -6,36 +6,31 @@
 
 ## ✅ Shipped / Livré
 
-- **v1.0.4** — first public release: real-time graph + world map, per-process attribution, offline geolocation (.mmdb), anomaly alerts, privacy score, passive LAN discovery (ARP/OUI), mic/camera monitoring (Windows/Linux), demo mode, EN/FR UI. / première release publique : graphe + carte temps réel, attribution par processus, géoloc hors-ligne, alertes, score de confidentialité, découverte LAN passive, monitoring micro/caméra, mode démo, UI EN/FR.
-- **v1.0.5** — **Windows support** (Npcap, packaged backend, community-driven), process icons, +24 tracker domains, `console=False` crash fix, interface auto-selection, dependency upgrades. / **support Windows**, icônes de processus, +24 domaines trackers, correctifs.
-- Also live / également : Docker image on GHCR, Homebrew tap (`brew install --cask aixisstudio/tap/snitch`), winget package [submitted](https://github.com/microsoft/winget-pkgs/pull/455520), zh-CN README, GitHub Discussions.
+- **v1.0.x** — real-time graph + world map, per-process attribution, offline geolocation (.mmdb), anomaly alerts, privacy score, passive LAN discovery, mic/camera monitoring, demo mode, **Windows support** (Npcap), 8-language UI, one-click installers (macOS zip/dmg, NSIS + Inno `.exe`, AppImage/.deb/.snap), auto-update / graphe + carte temps réel, géoloc hors-ligne, alertes, support Windows, 8 langues, installateurs en un clic, auto-update.
+- **v1.2** — **outbound firewall**: OS-native rules (IP/CIDR/domain/process/port via `netsh`/`iptables`/`pf`), lockdown panic switch, kill/suspend, opt-in TI + webhooks, DNS-tunnel/cleartext/country-baseline detection, security audit, forensics export / **pare-feu sortant** : règles natives OS, lockdown, détections, audit, export forensique.
+- **v1.3–v1.4** — research features: eBPF `tcpconnect` probe + cgroup enforcement, Windows WFP ctypes engine, macOS NetworkExtension skeleton, Frida deep-inspect + byte-head observation, Merkle module integrity, PMU counters (Linux), sinkhole + zero-egress sandbox, `tc` egress throttling, `.pcap` export, loopback-only local SLM / recherche : sonde eBPF, WFP, NetworkExtension, Frida, intégrité Merkle, compteurs PMU, sinkhole, sandbox, throttling, export `.pcap`, SLM local.
+- **v1.5.x** — **enterprise/SOC layer**: `snitch.toml` declarative config, CEF + RFC 3164 syslog + `format=ecs` NDJSON, Sigma import + YARA-L export, `/remote/fleet` view + Helm chart, Ansible/Puppet/Salt/GPO deploys, hardened systemd + nfpm `.deb`/`.rpm`, free TI feeds, MkDocs + `INTEGRATIONS.md` ×7 languages / **couche entreprise** : config déclarative, SIEM, Sigma/YARA-L, vue de flotte, déploiements, packaging nfpm, flux TI, docs.
+- **v1.6.x** — **agent & fleet identity**: zero-dep Rust agent (Linux `/proc` socket→PID), per-agent enrollment (`sagt_…` hashed tokens, `/ingest/revoke`), automatic `ti_feeds` refresh worker, cross-OS agent CI, headless `snitchd` Homebrew formula, all CodeQL alerts closed, 235-test backend / **agent & identité** : agent Rust, jetons dédiés hashés, refresh TI auto, CI 3 OS, formule `snitchd`, CodeQL propre, 235 tests.
 
-## 🚧 v1.x — in progress / en cours
+Also live / également : Docker image on GHCR, Homebrew tap (cask `snitch` + formula `snitchd`), GitHub Discussions.
 
-- [ ] **Signed & notarized macOS build** — needs an Apple Developer account ($99/yr); the tap strips quarantine meanwhile / build macOS signée et notarisée — le tap retire la quarantaine en attendant
-- [ ] **Homebrew upstream** (`brew install --cask snitch`) — blocked: `snitch` formula name already taken by an unrelated project; revisit after Developer ID signing / bloqué : nom `snitch` déjà pris ; à revoir après la signature
-- [ ] **winget** — [PR #455520](https://github.com/microsoft/winget-pkgs/pull/455520) awaiting Microsoft review / en attente de Microsoft
-- [ ] **Linux packages** — .deb / .rpm / AppImage alongside Docker / paquets Linux en plus de Docker
-- [ ] **Export formats** — per-host/session CSV & PCAP slices / exports CSV et PCAP par hôte ou session
-- [ ] **Deeper tracker coverage** — community-editable lists in `backend/classifier/lists/` / couverture trackers — listes éditables par la communauté
+## 🚧 In progress / en cours
 
-## 💭 Under consideration / à l'étude
-
-- Per-process bandwidth history / historique de débit par processus
-- Custom alert rules in the UI / règles d'alerte personnalisées dans l'UI
-- ~~Light theme / thème clair~~ — shipped in v1.0.8 / livré en v1.0.8
-- More languages — i18n layer is ready / autres langues — l'i18n est prête
-- Optional remote pairing for headless hosts — consent-gated, token-protected / appairage optionnel d'hôtes sans écran
-- Map layers: ASN / organisation view / couches de carte : vue ASN / organisation
+- [ ] **Signed Windows installer** — CI wired for [SignPath](https://signpath.org) OSS; activates once the application is accepted (`docs/SIGNING.md`) / CI branchée sur SignPath OSS ; s'active à l'acceptation
+- [ ] **Signed & notarized macOS build** — needs a paid Apple Developer account; the tap strips quarantine meanwhile / compte Apple Developer payant exigé ; le tap retire la quarantaine
+- [ ] **winget** — PR v1.0.8 under review; pipeline auto-submits new builds once installer assets exist / PR en revue ; le pipeline soumettra les builds suivants
+- [ ] **Chocolatey** — package ready; awaits a maintainer `CHOCO_API_KEY` / paquet prêt ; attend la clé `CHOCO_API_KEY`
+- [ ] **Agent attribution on Windows/macOS** — `GetExtendedTcpTable` / `libproc` backends / backends d'attribution Windows/macOS
+- [ ] **Fleet scale-out** — queue-backed collector + PostgreSQL/TimescaleDB for >1 000 agents / collecteur à file + TimescaleDB au-delà de 1 000 agents
 
 ## 🚫 Out of scope / hors périmètre
 
 By design / par conception :
 
-- **Blocking / firewall rules** — Snitch observes and explains, it does not block. Use [OpenSnitch](https://github.com/evilsocket/opensnitch) or [Portmaster](https://safing.io/) for blocking. / **Blocage** — Snitch observe, il ne bloque pas.
 - **Telemetry, accounts, cloud sync** — never. / **Télémétrie, comptes, cloud** — jamais.
-- **Network-wide IDS** — Snitch watches *this* machine. / **IDS réseau global** — Snitch observe *cette* machine.
+- **Passive network-wide IDS** — Snitch watches the machines it runs on, not the whole network. / **IDS passif global** — Snitch observe les machines où il tourne, pas tout le réseau.
+- **User-space packet filtering** — blocking is delegated to the OS-native firewall (or future kernel components), never reimplemented in Snitch itself. / **Filtrage user-space** — le blocage passe par le pare-feu natif de l'OS, jamais réimplémenté.
 
 ## 🤝 Contribute / contribuer
 
-`good first issue` labels · tracker-list PRs (`backend/classifier/lists/`) · translations · Linux packaging. See [CONTRIBUTING.md](https://github.com/aixisstudio/Snitch/blob/main/CONTRIBUTING.md).
+`good first issue` labels · tracker-list PRs · translations · agent backends (Windows `GetExtendedTcpTable`, macOS `libproc`). See [CONTRIBUTING.md](https://github.com/aixisstudio/Snitch/blob/main/CONTRIBUTING.md).

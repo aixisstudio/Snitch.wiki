@@ -18,10 +18,10 @@ Best-effort: Snitch snapshots OS connections via psutil and maps `(proto, local_
 No Apple Developer certificate in the project budget. Right-click → Open works fine, and the whole pipeline is reproducible from source if you prefer building it yourself.
 
 **Windows/Linux native installers?**
-Linux: use Docker (`sudo docker compose up --build`). Windows: **supported since v1.0.5** — prebuilt backend tarball on the releases page (Npcap required) or build from source. A full graphical installer (NSIS/MSI) is still on the [[Roadmap]].
+Windows: one-click installers ship on every release — **Snitch Setup** (NSIS, native app + tray) or **Snitch-Lite-Setup** (Inno, backend + browser UI); both need [Npcap](https://npcap.com/). Linux: `AppImage` / `.deb` / `.rpm` / `.snap` from the releases page, or Docker (`sudo docker compose up --build`). Headless servers: `brew install aixisstudio/tap/snitch` → `snitchd`. See [[Installation]].
 
 **What languages does the UI support?**
-English and French — full interface, alerts and settings, one-click `EN / FR` toggle.
+**Eight** — English, French, Spanish, German, Russian, Japanese, Brazilian Portuguese and Simplified Chinese (`frontend/src/locales/`); most docs ship in the same 8 languages.
 
 **Does it slow down my machine?**
 The pipeline is deliberately low-overhead: one bounded queue, one drain task at ~4 Hz, batched WebSocket updates every 250 ms. No per-packet coroutines.
@@ -50,10 +50,10 @@ Best-effort : Snitch prend des instantanés psutil et associe `(proto, port_loca
 Pas de certificat Apple Developer dans le budget du projet. Clic droit → Ouvrir fonctionne, et toute la chaîne est reproductible depuis les sources si vous préférez la compiler vous-même.
 
 **Des installateurs natifs Windows/Linux ?**
-Linux : utilisez Docker (`sudo docker compose up --build`). Windows : **supporté depuis la v1.0.5** — tarball backend précompilé sur la page des releases (Npcap requis) ou compilation depuis les sources. Un installateur graphique complet (NSIS/MSI) reste sur la [[feuille de route|Roadmap]].
+Windows : des installateurs en un clic accompagnent chaque release — **Snitch Setup** (NSIS, app native + tray) ou **Snitch-Lite-Setup** (Inno, backend + UI navigateur) ; les deux exigent [Npcap](https://npcap.com/). Linux : `AppImage` / `.deb` / `.rpm` / `.snap` sur la page des releases, ou Docker (`sudo docker compose up --build`). Serveurs headless : `brew install aixisstudio/tap/snitch` → `snitchd`. Voir [[Installation (FR)|Installation-FR]].
 
 **Quelles langues pour l'interface ?**
-Français et anglais — interface complète, alertes et réglages, bascule `EN / FR` en un clic.
+**Huit** — français, anglais, espagnol, allemand, russe, japonais, portugais brésilien et chinois simplifié (`frontend/src/locales/`) ; la plupart des docs existent dans les mêmes 8 langues.
 
 **Peut-on étendre les listes de trackers ?**
 Oui — `backend/classifier/lists/` contient des listes de domaines en texte brut. Ajoutez vos domaines, redémarrez le backend.

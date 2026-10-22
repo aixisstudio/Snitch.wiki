@@ -8,6 +8,7 @@
 - [[Architecture]]
 - [[Security & Privacy / Sécurité & confidentialité|Security-and-Privacy]]
 - [[API Reference / Référence|API-Reference]]
+- [[Fleet & Agent / Flotte & agent|Fleet-and-Agent]]
 
 **Help / Aide (EN + FR)**
 - [[FAQ]]

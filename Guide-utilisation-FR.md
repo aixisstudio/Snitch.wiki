@@ -35,7 +35,7 @@ Le mode démo injecte du **trafic synthétique** dans le vrai pipeline — même
 ## Le sélecteur FR / EN
 
 Barre d'outils en haut à droite :
-- `EN / FR` — **toute** l'interface, les alertes et les réglages changent de langue en un clic. Le choix persiste entre les sessions.
+- Menu de langue — **toute** l'interface, les alertes et les réglages changent en un clic. 8 locales : EN, FR, ES, DE, RU, JA, PT-BR, ZH-CN (`frontend/src/locales/`). Le choix persiste entre les sessions.
 - Icône soleil / lune — thème clair ou sombre. Suit la préférence système par défaut ; le choix manuel persiste entre les sessions.
 
 ## Détection de trackers
