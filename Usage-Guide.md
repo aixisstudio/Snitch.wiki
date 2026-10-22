@@ -34,7 +34,9 @@ Demo mode feeds **synthetic traffic** through the real pipeline — same UI, sam
 
 ## The EN / FR toggle
 
-Top-right toolbar: `EN / FR` — the **entire** interface, alerts and settings switch language in one click. The choice persists across restarts.
+Top-right toolbar:
+- `EN / FR` — the **entire** interface, alerts and settings switch language in one click. The choice persists across restarts.
+- Sun / moon icon — light vs dark theme. Follows your OS preference by default; the manual choice persists across restarts.
 
 ## Tracker detection
 

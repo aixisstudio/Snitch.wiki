@@ -23,7 +23,7 @@
 
 - Per-process bandwidth history / historique de débit par processus
 - Custom alert rules in the UI / règles d'alerte personnalisées dans l'UI
-- Light theme / thème clair
+- ~~Light theme / thème clair~~ — shipped in v1.0.8 / livré en v1.0.8
 - More languages — i18n layer is ready / autres langues — l'i18n est prête
 - Optional remote pairing for headless hosts — consent-gated, token-protected / appairage optionnel d'hôtes sans écran
 - Map layers: ASN / organisation view / couches de carte : vue ASN / organisation
