@@ -4,7 +4,7 @@
 
 ## First launch
 
-1. Start Snitch (see [[Installation]]).
+1. Start Wiretap (see [[Installation]]).
 2. The backend generates a per-launch **API token** — in the Electron app it is injected automatically; in Docker/browser it is printed once in the backend logs (and stored in `data/api_token.txt`).
 3. The UI opens on `http://127.0.0.1:8000/?token=<TOKEN>` — if prompted, paste the token.
 4. Grant elevated privileges when asked → live capture starts within seconds.
@@ -13,7 +13,7 @@
 
 ```bash
 cd backend
-SNITCH_DEMO=1 python run_backend.py
+WIRETAP_DEMO=1 python run_backend.py
 ```
 
 Demo mode feeds **synthetic traffic** through the real pipeline — same UI, same alerts, zero packets touched. Ideal for evaluating the interface, taking screenshots, or running on a machine where you can't get root.
@@ -40,14 +40,14 @@ Top-right toolbar:
 
 ## Tracker detection
 
-Snitch flags connections to known trackers/CDNs using suffix-matched domain lists shipped as **editable text files** in `backend/classifier/lists/` — add your own domains, restart, done.
+Wiretap flags connections to known trackers/CDNs using suffix-matched domain lists shipped as **editable text files** in `backend/classifier/lists/` — add your own domains, restart, done.
 
 ## API access
 
-Everything the UI does is available via the API — same token (`X-Snitch-Token` header or `?token=`). See [[API Reference|API-Reference]].
+Everything the UI does is available via the API — same token (`X-Wiretap-Token` header or `?token=`). See [[API Reference|API-Reference]].
 
 ```bash
-curl -H "X-Snitch-Token: $TOKEN" http://127.0.0.1:8000/flows?limit=20
+curl -H "X-Wiretap-Token: $TOKEN" http://127.0.0.1:8000/flows?limit=20
 ```
 
 ## Keyboard & UI tips

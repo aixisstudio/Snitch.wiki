@@ -5,11 +5,11 @@
 ## 🇬🇧 English
 
 ### « macOS cannot verify this app » / app won't open
-The build is unsigned — this is expected. Right-click `Snitch.app` → **Open** → confirm. Or: System Settings → Privacy & Security → **Open Anyway**.
+The build is unsigned — this is expected. Right-click `Wiretap.app` → **Open** → confirm. Or: System Settings → Privacy & Security → **Open Anyway**.
 
 ### Capture doesn't start / no packets appear
 - Live capture requires **elevated privileges** — run the backend from an admin/root terminal or approve the sudo prompt in the app.
-- Just testing? `SNITCH_DEMO=1 python run_backend.py` — synthetic traffic, no privileges needed.
+- Just testing? `WIRETAP_DEMO=1 python run_backend.py` — synthetic traffic, no privileges needed.
 - Docker on macOS/Windows **cannot** see host traffic (VM) — use the native app.
 
 ### UI asks for a token / « unauthorized »
@@ -23,7 +23,7 @@ The data directory was probably created by a `sudo` run — its files are owned 
 
 ```bash
 # macOS
-sudo chown -R "$USER" "$HOME/Library/Application Support/Snitch"
+sudo chown -R "$USER" "$HOME/Library/Application Support/Wiretap"
 # Linux / source checkout
 sudo chown -R "$USER" data/
 ```
@@ -36,16 +36,16 @@ sudo chown -R "$USER" data/
 Expected for sockets that closed between the ~1.5 s psutil snapshots — attribution is best-effort. In Docker, only container processes are visible.
 
 ### Port already in use (`:8000`)
-Another process holds the port — `lsof -i :8000` to find it, or set `SNITCH_PORT=8001`.
+Another process holds the port — `lsof -i :8000` to find it, or set `WIRETAP_PORT=8001`.
 
 ## 🇫🇷 Français
 
 ### « macOS ne peut pas vérifier cette app »
-La build n'est pas signée — c'est normal. Clic droit sur `Snitch.app` → **Ouvrir** → confirmer. Ou : Réglages Système → Confidentialité et sécurité → **Ouvrir quand même**.
+La build n'est pas signée — c'est normal. Clic droit sur `Wiretap.app` → **Ouvrir** → confirmer. Ou : Réglages Système → Confidentialité et sécurité → **Ouvrir quand même**.
 
 ### La capture ne démarre pas / aucun paquet
 - La capture réelle exige des **privilèges élevés** — terminal admin/root, ou validez la demande sudo dans l'app.
-- Pour juste tester : `SNITCH_DEMO=1 python run_backend.py` — trafic synthétique, aucun privilège.
+- Pour juste tester : `WIRETAP_DEMO=1 python run_backend.py` — trafic synthétique, aucun privilège.
 - Docker sur macOS/Windows **ne voit pas** le trafic de l'hôte (VM) — utilisez l'app native.
 
 ### L'UI demande un jeton / « unauthorized »
@@ -59,7 +59,7 @@ Le dossier de données a probablement été créé par un lancement `sudo` — s
 
 ```bash
 # macOS
-sudo chown -R "$USER" "$HOME/Library/Application Support/Snitch"
+sudo chown -R "$USER" "$HOME/Library/Application Support/Wiretap"
 # Linux / checkout sources
 sudo chown -R "$USER" data/
 ```
@@ -72,4 +72,4 @@ sudo chown -R "$USER" data/
 Normal pour les sockets fermées entre deux instantanés psutil (~1,5 s) — attribution best-effort. Sous Docker, seuls les processus du conteneur sont visibles.
 
 ### Port déjà utilisé (`:8000`)
-Un autre processus occupe le port — `lsof -i :8000`, ou `SNITCH_PORT=8001`.
+Un autre processus occupe le port — `lsof -i :8000`, ou `WIRETAP_PORT=8001`.

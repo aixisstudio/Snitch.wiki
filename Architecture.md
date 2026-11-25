@@ -1,13 +1,13 @@
 # Architecture / Architecture technique
 
-> Full version with maintainer notes / version complète : [docs/architecture.md](https://github.com/aixisstudio/Snitch/blob/main/docs/architecture.md)
+> Full version with maintainer notes / version complète : [docs/architecture.md](https://github.com/aixisstudio/Wiretap/blob/main/docs/architecture.md)
 
 ## 🇬🇧 English
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  Browser / Electron renderer (React + D3)                    │
-│  WS ◄──── batch (250 ms) ──── REST (token: X-Snitch-Token)   │
+│  WS ◄──── batch (250 ms) ──── REST (token: X-Wiretap-Token)   │
 └───────────────────────────▲──────────────────────────────────┘
                             │ 127.0.0.1 only
 ┌───────────────────────────┴──────────────────────────────────┐

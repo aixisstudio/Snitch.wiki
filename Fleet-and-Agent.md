@@ -1,16 +1,16 @@
 # Fleet & Agent / Flotte & agent
 
-Snitch scales from a single workstation to a managed fleet — all free, all local-first.
+Wiretap scales from a single workstation to a managed fleet — all free, all local-first.
 
-*Snitch passe du poste unique à la flotte gérée — entièrement gratuit et local.*
+*Wiretap passe du poste unique à la flotte gérée — entièrement gratuit et local.*
 
 ## The Rust agent / L'agent Rust
 
-`agent/` builds `snitch-agent`: a **zero-dependency** daemon (manual HTTP/1.1 over `TcpStream`, no TLS stack) that watches OS socket tables and streams events to a central Snitch collector.
+`agent/` builds `wiretap-agent`: a **zero-dependency** daemon (manual HTTP/1.1 over `TcpStream`, no TLS stack) that watches OS socket tables and streams events to a central Wiretap collector.
 
 ```bash
 cd agent && cargo build --release
-./target/release/snitch-agent \
+./target/release/wiretap-agent \
   --server http://collector.internal:8000 \
   --agent-token sagt_XXX          # or --token <master>
 ```
@@ -27,23 +27,23 @@ Dedicated per-agent tokens — the master token stays valid for small fleets:
 
 ```bash
 # On the collector / sur le collecteur
-curl -X POST -H "X-Snitch-Token: $TOKEN" \
+curl -X POST -H "X-Wiretap-Token: $TOKEN" \
   -d '{"name":"web-01"}' http://127.0.0.1:8000/ingest/enroll
 # → {"token":"sagt_…"}  shown once — only the hash is stored
 #   affiché une seule fois — seul le hash est stocké
 
-curl -H "X-Snitch-Token: $TOKEN" http://127.0.0.1:8000/ingest/agents
-curl -X POST -H "X-Snitch-Token: $TOKEN" -d '{"name":"web-01"}' \
+curl -H "X-Wiretap-Token: $TOKEN" http://127.0.0.1:8000/ingest/agents
+curl -X POST -H "X-Wiretap-Token: $TOKEN" -d '{"name":"web-01"}' \
   http://127.0.0.1:8000/ingest/revoke
 ```
 
-The agent sends `X-Snitch-Agent: sagt_…` (or `X-Snitch-Token` for the master). The ingested `agent` field **is the enrolled name** — a compromised token cannot impersonate a peer.
+The agent sends `X-Wiretap-Agent: sagt_…` (or `X-Wiretap-Token` for the master). The ingested `agent` field **is the enrolled name** — a compromised token cannot impersonate a peer.
 
 *Le champ `agent` ingéré est le nom enrôlé — un jeton compromis ne peut pas usurper un pair.*
 
 ## Declarative configuration / Configuration déclarative
 
-One `snitch.toml` (or `$SNITCH_CONFIG`) overrides every setting — provision fleets with **Ansible** (`deploy/ansible/`), **Puppet**, **Salt**, or **GPO** (`deploy/gpo/Install-Snitch.ps1`). Headless: hardened `systemd` unit, nfpm `.deb`/`.rpm`, Docker, Helm chart (`deploy/helm/snitch`).
+One `wiretap.toml` (or `$WIRETAP_CONFIG`) overrides every setting — provision fleets with **Ansible** (`deploy/ansible/`), **Puppet**, **Salt**, or **GPO** (`deploy/gpo/Install-Wiretap.ps1`). Headless: hardened `systemd` unit, nfpm `.deb`/`.rpm`, Docker, Helm chart (`deploy/helm/wiretap`).
 
 ## SIEM output / Sortie SIEM
 

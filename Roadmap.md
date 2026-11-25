@@ -1,18 +1,18 @@
 # Roadmap / Feuille de route
 
-> Canonical file / fichier canonique : [ROADMAP.md](https://github.com/aixisstudio/Snitch/blob/main/ROADMAP.md)
+> Canonical file / fichier canonique : [ROADMAP.md](https://github.com/aixisstudio/Wiretap/blob/main/ROADMAP.md)
 >
-> Suggest or vote on features / proposez ou votez : [Discussions → Ideas](https://github.com/aixisstudio/Snitch/discussions/categories/ideas) · concrete bugs / bugs : [Issues](https://github.com/aixisstudio/Snitch/issues)
+> Suggest or vote on features / proposez ou votez : [Discussions → Ideas](https://github.com/aixisstudio/Wiretap/discussions/categories/ideas) · concrete bugs / bugs : [Issues](https://github.com/aixisstudio/Wiretap/issues)
 
 ## ✅ Shipped / Livré
 
 - **v1.0.x** — real-time graph + world map, per-process attribution, offline geolocation (.mmdb), anomaly alerts, privacy score, passive LAN discovery, mic/camera monitoring, demo mode, **Windows support** (Npcap), 8-language UI, one-click installers (macOS zip/dmg, NSIS + Inno `.exe`, AppImage/.deb/.snap), auto-update / graphe + carte temps réel, géoloc hors-ligne, alertes, support Windows, 8 langues, installateurs en un clic, auto-update.
 - **v1.2** — **outbound firewall**: OS-native rules (IP/CIDR/domain/process/port via `netsh`/`iptables`/`pf`), lockdown panic switch, kill/suspend, opt-in TI + webhooks, DNS-tunnel/cleartext/country-baseline detection, security audit, forensics export / **pare-feu sortant** : règles natives OS, lockdown, détections, audit, export forensique.
 - **v1.3–v1.4** — research features: eBPF `tcpconnect` probe + cgroup enforcement, Windows WFP ctypes engine, macOS NetworkExtension skeleton, Frida deep-inspect + byte-head observation, Merkle module integrity, PMU counters (Linux), sinkhole + zero-egress sandbox, `tc` egress throttling, `.pcap` export, loopback-only local SLM / recherche : sonde eBPF, WFP, NetworkExtension, Frida, intégrité Merkle, compteurs PMU, sinkhole, sandbox, throttling, export `.pcap`, SLM local.
-- **v1.5.x** — **enterprise/SOC layer**: `snitch.toml` declarative config, CEF + RFC 3164 syslog + `format=ecs` NDJSON, Sigma import + YARA-L export, `/remote/fleet` view + Helm chart, Ansible/Puppet/Salt/GPO deploys, hardened systemd + nfpm `.deb`/`.rpm`, free TI feeds, MkDocs + `INTEGRATIONS.md` ×7 languages / **couche entreprise** : config déclarative, SIEM, Sigma/YARA-L, vue de flotte, déploiements, packaging nfpm, flux TI, docs.
-- **v1.6.x** — **agent & fleet identity**: zero-dep Rust agent (Linux `/proc` socket→PID), per-agent enrollment (`sagt_…` hashed tokens, `/ingest/revoke`), automatic `ti_feeds` refresh worker, cross-OS agent CI, headless `snitchd` Homebrew formula, all CodeQL alerts closed, 235-test backend / **agent & identité** : agent Rust, jetons dédiés hashés, refresh TI auto, CI 3 OS, formule `snitchd`, CodeQL propre, 235 tests.
+- **v1.5.x** — **enterprise/SOC layer**: `wiretap.toml` declarative config, CEF + RFC 3164 syslog + `format=ecs` NDJSON, Sigma import + YARA-L export, `/remote/fleet` view + Helm chart, Ansible/Puppet/Salt/GPO deploys, hardened systemd + nfpm `.deb`/`.rpm`, free TI feeds, MkDocs + `INTEGRATIONS.md` ×7 languages / **couche entreprise** : config déclarative, SIEM, Sigma/YARA-L, vue de flotte, déploiements, packaging nfpm, flux TI, docs.
+- **v1.6.x** — **agent & fleet identity**: zero-dep Rust agent (Linux `/proc` socket→PID), per-agent enrollment (`sagt_…` hashed tokens, `/ingest/revoke`), automatic `ti_feeds` refresh worker, cross-OS agent CI, headless `wiretapd` Homebrew formula, all CodeQL alerts closed, 235-test backend / **agent & identité** : agent Rust, jetons dédiés hashés, refresh TI auto, CI 3 OS, formule `wiretapd`, CodeQL propre, 235 tests.
 
-Also live / également : Docker image on GHCR, Homebrew tap (cask `snitch` + formula `snitchd`), GitHub Discussions.
+Also live / également : Docker image on GHCR, Homebrew tap (cask `wiretap` + formula `wiretapd`), GitHub Discussions.
 
 ## 🚧 In progress / en cours
 
@@ -28,9 +28,9 @@ Also live / également : Docker image on GHCR, Homebrew tap (cask `snitch` + for
 By design / par conception :
 
 - **Telemetry, accounts, cloud sync** — never. / **Télémétrie, comptes, cloud** — jamais.
-- **Passive network-wide IDS** — Snitch watches the machines it runs on, not the whole network. / **IDS passif global** — Snitch observe les machines où il tourne, pas tout le réseau.
-- **User-space packet filtering** — blocking is delegated to the OS-native firewall (or future kernel components), never reimplemented in Snitch itself. / **Filtrage user-space** — le blocage passe par le pare-feu natif de l'OS, jamais réimplémenté.
+- **Passive network-wide IDS** — Wiretap watches the machines it runs on, not the whole network. / **IDS passif global** — Wiretap observe les machines où il tourne, pas tout le réseau.
+- **User-space packet filtering** — blocking is delegated to the OS-native firewall (or future kernel components), never reimplemented in Wiretap itself. / **Filtrage user-space** — le blocage passe par le pare-feu natif de l'OS, jamais réimplémenté.
 
 ## 🤝 Contribute / contribuer
 
-`good first issue` labels · tracker-list PRs · translations · agent backends (Windows `GetExtendedTcpTable`, macOS `libproc`). See [CONTRIBUTING.md](https://github.com/aixisstudio/Snitch/blob/main/CONTRIBUTING.md).
+`good first issue` labels · tracker-list PRs · translations · agent backends (Windows `GetExtendedTcpTable`, macOS `libproc`). See [CONTRIBUTING.md](https://github.com/aixisstudio/Wiretap/blob/main/CONTRIBUTING.md).

@@ -1,10 +1,10 @@
-# Welcome to the Snitch wiki / Bienvenue sur le wiki Snitch
+# Welcome to the Wiretap wiki / Bienvenue sur le wiki Wiretap
 
-**Snitch** is a real-time, local-first network monitor **and outbound firewall** — see every connection your computer makes, who it talks to, which app is responsible, and block it through the OS-native firewall. It also ships a headless mode, a zero-dependency Rust fleet agent and SIEM exports (CEF/ECS/syslog) for SOC deployments.
+**Wiretap** is a real-time, local-first network monitor **and outbound firewall** — see every connection your computer makes, who it talks to, which app is responsible, and block it through the OS-native firewall. It also ships a headless mode, a zero-dependency Rust fleet agent and SIEM exports (CEF/ECS/syslog) for SOC deployments.
 
-**Snitch** est un moniteur réseau temps réel **et pare-feu sortant** 100 % local — voyez chaque connexion, à qui elle parle, quelle app en est responsable, et bloquez-la via le pare-feu natif de l'OS. Il inclut aussi un mode headless, un agent de flotte Rust zéro-dépendance et des exports SIEM (CEF/ECS/syslog) pour les déploiements SOC.
+**Wiretap** est un moniteur réseau temps réel **et pare-feu sortant** 100 % local — voyez chaque connexion, à qui elle parle, quelle app en est responsable, et bloquez-la via le pare-feu natif de l'OS. Il inclut aussi un mode headless, un agent de flotte Rust zéro-dépendance et des exports SIEM (CEF/ECS/syslog) pour les déploiements SOC.
 
-![Snitch demo](https://raw.githubusercontent.com/aixisstudio/Snitch/main/docs/assets/demo.gif)
+![Wiretap demo](https://raw.githubusercontent.com/aixisstudio/Wiretap/main/docs/assets/demo.gif)
 
 ---
 
@@ -37,6 +37,6 @@
 
 ---
 
-**Links / Liens** — [GitHub repo](https://github.com/aixisstudio/Snitch) · [Discussions](https://github.com/aixisstudio/Snitch/discussions) · [Releases](https://github.com/aixisstudio/Snitch/releases) · [Report a bug / Signaler un bug](https://github.com/aixisstudio/Snitch/issues/new?template=bug_report.md) · [Suggest a feature / Proposer une fonctionnalité](https://github.com/aixisstudio/Snitch/discussions/categories/ideas) · [Website](https://aixisstudio.github.io/Snitch/)
+**Links / Liens** — [GitHub repo](https://github.com/aixisstudio/Wiretap) · [Discussions](https://github.com/aixisstudio/Wiretap/discussions) · [Releases](https://github.com/aixisstudio/Wiretap/releases) · [Report a bug / Signaler un bug](https://github.com/aixisstudio/Wiretap/issues/new?template=bug_report.md) · [Suggest a feature / Proposer une fonctionnalité](https://github.com/aixisstudio/Wiretap/discussions/categories/ideas) · [Website](https://aixisstudio.github.io/Wiretap/)
 
 *License / Licence : AGPL-3.0-or-later — aiXis Studio*

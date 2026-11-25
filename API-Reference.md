@@ -1,12 +1,12 @@
 # API Reference / Référence API
 
-The FastAPI backend serves everything on `127.0.0.1:8000` (configurable via `SNITCH_BIND`/`SNITCH_PORT`). **Every endpoint requires the launch token** — send `X-Snitch-Token: <TOKEN>` or `?token=<TOKEN>`. The WebSocket accepts `?token=<TOKEN>` and validates the `Origin` header against loopback.
+The FastAPI backend serves everything on `127.0.0.1:8000` (configurable via `WIRETAP_BIND`/`WIRETAP_PORT`). **Every endpoint requires the launch token** — send `X-Wiretap-Token: <TOKEN>` or `?token=<TOKEN>`. The WebSocket accepts `?token=<TOKEN>` and validates the `Origin` header against loopback.
 
-*L'API FastAPI écoute sur `127.0.0.1:8000`. **Chaque endpoint exige le jeton** — `X-Snitch-Token` ou `?token=`. Le WebSocket valide aussi l'`Origin`.*
+*L'API FastAPI écoute sur `127.0.0.1:8000`. **Chaque endpoint exige le jeton** — `X-Wiretap-Token` ou `?token=`. Le WebSocket valide aussi l'`Origin`.*
 
-**Agent endpoints** authenticate differently: `X-Snitch-Agent: sagt_…` (dedicated, hashed at rest, revocable) or the master token — see [[Fleet & Agent|Fleet-and-Agent]].
+**Agent endpoints** authenticate differently: `X-Wiretap-Agent: sagt_…` (dedicated, hashed at rest, revocable) or the master token — see [[Fleet & Agent|Fleet-and-Agent]].
 
-*Les endpoints agent s'authentifient autrement : `X-Snitch-Agent: sagt_…` (dédié, hashé, révocable) ou le jeton maître — voir [[Flotte & agent|Fleet-and-Agent]].*
+*Les endpoints agent s'authentifient autrement : `X-Wiretap-Agent: sagt_…` (dédié, hashé, révocable) ou le jeton maître — voir [[Flotte & agent|Fleet-and-Agent]].*
 
 ## REST endpoints
 
@@ -63,7 +63,7 @@ The FastAPI backend serves everything on `127.0.0.1:8000` (configurable via `SNI
 | Method | Path | Description |
 |---|---|---|
 | `POST` | `/ingest/enroll` | Enroll an agent — `{name}` → one-shot `sagt_…` token (master token auth) / enrôler — jeton unique `sagt_…` |
-| `POST` | `/ingest/events` | Agent event batch — `snitch-agent/1` contract, bounded / lot d'événements, contrat `snitch-agent/1` |
+| `POST` | `/ingest/events` | Agent event batch — `wiretap-agent/1` contract, bounded / lot d'événements, contrat `wiretap-agent/1` |
 | `GET` | `/ingest/agents` · `POST /ingest/revoke` | List / revoke agent tokens / lister / révoquer |
 
 ### Remote & fleet / À distance & flotte
@@ -101,7 +101,7 @@ The FastAPI backend serves everything on `127.0.0.1:8000` (configurable via `SNI
 
 | Method | Path | Description |
 |---|---|---|
-| `GET`/`POST` | `/settings` | Read/update settings — `snitch.toml`/`$SNITCH_CONFIG` overrides them declaratively / réglages — surcharge déclarative par `snitch.toml` |
+| `GET`/`POST` | `/settings` | Read/update settings — `wiretap.toml`/`$WIRETAP_CONFIG` overrides them declaratively / réglages — surcharge déclarative par `wiretap.toml` |
 | `GET` | `/diagnostics` | Runtime snapshot, **no secrets** / instantané sans secrets |
 | `GET` | `/geo/status` · `POST /geo/download` | GeoIP state / download (only opt-in outbound call) / état GeoIP / téléchargement (seul appel sortant opt-in) |
 | `POST` | `/shutdown` | Graceful shutdown / arrêt propre |
@@ -127,14 +127,14 @@ The UI consumes one WS stream. Messages are JSON with a `type` field:
 TOKEN=$(cat data/api_token.txt)
 
 # Graph snapshot / instantané du graphe
-curl -H "X-Snitch-Token: $TOKEN" http://127.0.0.1:8000/graph
+curl -H "X-Wiretap-Token: $TOKEN" http://127.0.0.1:8000/graph
 
 # ECS export for a SIEM / export ECS pour un SIEM
-curl -H "X-Snitch-Token: $TOKEN" \
+curl -H "X-Wiretap-Token: $TOKEN" \
   "http://127.0.0.1:8000/forensics/export?format=ecs" > events.ndjson
 
 # Enroll an agent / enrôler un agent
-curl -X POST -H "X-Snitch-Token: $TOKEN" -H "Content-Type: application/json" \
+curl -X POST -H "X-Wiretap-Token: $TOKEN" -H "Content-Type: application/json" \
   -d '{"name":"web-01"}' http://127.0.0.1:8000/ingest/enroll
 # → {"token":"sagt_…"}  (one-shot display / affichage unique)
 ```

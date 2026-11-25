@@ -4,7 +4,7 @@
 
 ## Premier lancement
 
-1. Démarrez Snitch (voir [[Installation (FR)|Installation-FR]]).
+1. Démarrez Wiretap (voir [[Installation (FR)|Installation-FR]]).
 2. Le backend génère un **jeton API** à chaque lancement — dans l'app Electron il est injecté automatiquement ; sous Docker/navigateur il est affiché une fois dans les logs (et stocké dans `data/api_token.txt`).
 3. L'UI s'ouvre sur `http://127.0.0.1:8000/?token=<JETON>` — si demandé, collez le jeton.
 4. Accordez les privilèges quand on vous les demande → la capture démarre en quelques secondes.
@@ -13,7 +13,7 @@
 
 ```bash
 cd backend
-SNITCH_DEMO=1 python run_backend.py
+WIRETAP_DEMO=1 python run_backend.py
 ```
 
 Le mode démo injecte du **trafic synthétique** dans le vrai pipeline — même UI, mêmes alertes, zéro paquet réel touché. Idéal pour évaluer l'interface, faire des captures d'écran, ou tester sans privilèges.
@@ -40,14 +40,14 @@ Barre d'outils en haut à droite :
 
 ## Détection de trackers
 
-Snitch signale les connexions vers des trackers/CDN connus via des listes de domaines par suffixe, livrées en **fichiers texte éditables** dans `backend/classifier/lists/` — ajoutez vos propres domaines, redémarrez, c'est fait.
+Wiretap signale les connexions vers des trackers/CDN connus via des listes de domaines par suffixe, livrées en **fichiers texte éditables** dans `backend/classifier/lists/` — ajoutez vos propres domaines, redémarrez, c'est fait.
 
 ## Accès API
 
-Tout ce que fait l'UI est accessible via l'API — même jeton (en-tête `X-Snitch-Token` ou `?token=`). Voir [[Référence API|API-Reference]].
+Tout ce que fait l'UI est accessible via l'API — même jeton (en-tête `X-Wiretap-Token` ou `?token=`). Voir [[Référence API|API-Reference]].
 
 ```bash
-curl -H "X-Snitch-Token: $JETON" http://127.0.0.1:8000/flows?limit=20
+curl -H "X-Wiretap-Token: $JETON" http://127.0.0.1:8000/flows?limit=20
 ```
 
 ## Astuces

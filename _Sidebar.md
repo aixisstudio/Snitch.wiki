@@ -1,4 +1,4 @@
-**Snitch Wiki**
+**Wiretap Wiki**
 
 **Getting started / Démarrage**
 - Installation — [[EN|Installation]] · [[FR|Installation-FR]]
@@ -16,8 +16,8 @@
 - [[Roadmap / Feuille de route|Roadmap]]
 
 **Project / Projet**
-- [GitHub](https://github.com/aixisstudio/Snitch)
-- [Discussions](https://github.com/aixisstudio/Snitch/discussions)
-- [Releases](https://github.com/aixisstudio/Snitch/releases)
-- [Issues](https://github.com/aixisstudio/Snitch/issues)
-- [Website](https://aixisstudio.github.io/Snitch/)
+- [GitHub](https://github.com/aixisstudio/Wiretap)
+- [Discussions](https://github.com/aixisstudio/Wiretap/discussions)
+- [Releases](https://github.com/aixisstudio/Wiretap/releases)
+- [Issues](https://github.com/aixisstudio/Wiretap/issues)
+- [Website](https://aixisstudio.github.io/Wiretap/)
